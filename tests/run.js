@@ -161,9 +161,11 @@ const proportionGen = api.GEN["proportion"];
 for (let i = 0; i < 100; i++) {
   const q = proportionGen.make();
   const parts = String(q.signature).split("|");
-  const a = Number(parts[1]), b = Number(parts[2]), c = Number(parts[3]);
-  ok(Number(q.a) === a * c / b, "פרופורציה עם הנעלם במונה מחזירה תשובה שגויה");
-  ok(q.explain.indexOf(a + " × " + c + " = " + b + "x") !== -1, "הסבר הפרופורציה אינו תואם את מיקום הנעלם");
+  const leftNum = Number(parts[1]), leftDen = Number(parts[2]), rightDen = Number(parts[3]);
+  ok(leftNum !== leftDen, "פרופורציה טריוויאלית שבה המונה והמכנה שווים נוצרה");
+  ok(q.q.indexOf(leftNum + "/" + leftDen + " = ?/" + rightDen) !== -1, "תבנית השאלה אינה מציגה מונה ומכנה בסדר הנכון");
+  ok(Number(q.a) === leftNum * rightDen / leftDen, "פרופורציה עם הנעלם במונה מחזירה תשובה שגויה");
+  ok(q.explain.indexOf(leftDen + "x" + " = " + leftNum + " × " + rightDen) !== -1, "הסבר הפרופורציה אינו תואם את מיקום הנעלם");
 }
 
 const probabilityGen = api.GEN["probability-simple"];
