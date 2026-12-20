@@ -926,13 +926,20 @@
       const uniq = choices.filter(function (x, i) { return choices.indexOf(x) === i; });
       if (uniq.length !== choices.length || uniq.indexOf(a) === -1) choices = null;
     }
-    return { q: q.q, a: a, choices: choices, correctIndex: choices ? choices.indexOf(a) : -1, explain: q.explain || "", hint: q.hint || "", gen: genName };
+    return { q: q.q, a: a, choices: choices, correctIndex: choices ? choices.indexOf(a) : -1, explain: q.explain || "", hint: q.hint || "", gen: genName, signature: q.signature || genName + "|" + q.q + "|" + a };
   }
-  function makeQuestion(genName) {
+  function makeQuestion(genName, recentSignatures) {
     const g = GEN[genName] || GEN["basic-arith"];
-    let q = null;
-    try { q = g.make(); } catch (e) { q = null; }
-    return normalizeQuestion(q, genName);
+    const recent = recentSignatures || [];
+    let fallback = null;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      let q = null;
+      try { q = g.make(); } catch (e) { q = null; }
+      const normalized = normalizeQuestion(q, genName);
+      if (!fallback) fallback = normalized;
+      if (recent.indexOf(normalized.signature) === -1) return normalized;
+    }
+    return fallback;
   }
   function restoreStoredQuestion(m) {
     const a = String(m.a);
@@ -941,10 +948,10 @@
       const uniq = choices.filter(function (x, i) { return choices.indexOf(x) === i; });
       if (uniq.length !== choices.length || uniq.indexOf(a) === -1) choices = null;
     }
-    return { q: m.q, a: a, choices: choices, correctIndex: choices ? choices.indexOf(a) : -1, explain: m.explain || "", hint: m.hint || "", gen: m.gen };
+    return { q: m.q, a: a, choices: choices, correctIndex: choices ? choices.indexOf(a) : -1, explain: m.explain || "", hint: m.hint || "", gen: m.gen, signature: m.signature || m.gen + "|" + m.q + "|" + a };
   }
-  function questionForItem(item) {
-    return item && item.stored ? restoreStoredQuestion(item.stored) : makeQuestion(item.gen);
+  function questionForItem(item, recentSignatures) {
+    return item && item.stored ? restoreStoredQuestion(item.stored) : makeQuestion(item.gen, recentSignatures);
   }
 
   function buildTopicQueue(topic, n) {
@@ -1005,7 +1012,8 @@
       markVisited(t.id);
       session = newSession(mode, t, t.grade, buildTopicQueue(t, MODES[mode].count));
     }
-    session.q = questionForItem(session.items[0]);
+    session.q = questionForItem(session.items[0], session.recentSignatures);
+    if (session.q.signature) session.recentSignatures.push(session.q.signature);
     renderSession();
     return true;
   }
@@ -1015,7 +1023,8 @@
       items: items, index: 0, total: items.length,
       correct: 0, answered: 0, xp: 0, hintUsed: false,
       q: null, revealed: false, given: null, finished: false,
-      results: [], startedAt: Date.now(), lastCorrect: false
+      results: [], startedAt: Date.now(), lastCorrect: false,
+      recentSignatures: []
     };
   }
 
@@ -1134,7 +1143,11 @@
     if (!session || !session.revealed || session.finished) return;
     if (session.index + 1 < session.items.length) {
       session.index++;
-      session.q = questionForItem(session.items[session.index]);
+      session.q = questionForItem(session.items[session.index], session.recentSignatures);
+      if (session.q.signature) {
+        session.recentSignatures.push(session.q.signature);
+        if (session.recentSignatures.length > 50) session.recentSignatures.shift();
+      }
       session.revealed = false; session.given = null; session.lastCorrect = false;
       renderSession();
     } else {
