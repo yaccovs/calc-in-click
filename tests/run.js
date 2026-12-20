@@ -156,6 +156,35 @@ genNames.forEach(function (name) {
   ok(seen.size >= 2, "מחולל " + name + " לא מגוון (אותו מבנה שאלה תמיד)");
 });
 
+/* ---------- תיקוני תבניות רגולריים ---------- */
+const proportionGen = api.GEN["proportion"];
+for (let i = 0; i < 100; i++) {
+  const q = proportionGen.make();
+  const parts = String(q.signature).split("|");
+  const a = Number(parts[1]), b = Number(parts[2]), c = Number(parts[3]);
+  ok(Number(q.a) === a * c / b, "פרופורציה עם הנעלם במונה מחזירה תשובה שגויה");
+  ok(q.explain.indexOf(a + " × " + c + " = " + b + "x") !== -1, "הסבר הפרופורציה אינו תואם את מיקום הנעלם");
+}
+
+const probabilityGen = api.GEN["probability-simple"];
+for (let i = 0; i < 300; i++) {
+  const q = probabilityGen.make();
+  if (q.signature && q.signature.indexOf("probability-simple|") === 0) {
+    const counts = q.signature.split("|");
+    const r = Number(counts[1]), b = Number(counts[2]);
+    if (r === 1) ok(q.q.indexOf("כדור אדום אחד") !== -1, "הסתברות לא מתאימה יחיד לכדור אדום");
+    if (b === 1) ok(q.q.indexOf("כדור כחול אחד") !== -1, "הסתברות לא מתאימה יחיד לכדור כחול");
+  }
+}
+
+for (let i = 0; i < 100; i++) {
+  const q = api.GEN["perimeter-area"].make();
+  if (q.q.indexOf("מה היקפו") !== -1) {
+    ok(q.q.indexOf("סמ״מ") === -1, "יחידת היקף מלבן מכילה סמ״מ");
+    ok(q.q.indexOf("ס״מ") !== -1, "יחידת היקף מלבן אינה מציגה ס״מ");
+  }
+}
+
 /* ---------- הישגים ---------- */
 function blankState() {
   return {

@@ -904,7 +904,7 @@ kbd {
 
 /* ---------- מתמטיקה ---------- */
 .expr, .mono {
-  direction: ltr; unicode-bidi: isolate; font-family: var(--font-math);
+  direction: ltr; unicode-bidi: isolate-override; font-family: var(--font-math);
   font-variant-numeric: tabular-nums; letter-spacing: .01em;
 }
 .expr sup, .mono sup, .formula-expr sup, .sr-formula sup, sup {
