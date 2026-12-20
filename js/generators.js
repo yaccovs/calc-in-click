@@ -377,13 +377,19 @@ def("ratio-simplify", "יחס", function () {
 });
 
 def("proportion", "פרופורציה", function () {
-  let a = ri(2, 9), b = ri(2, 9), c = ri(2, 9), x = a * c / b, guard = 0;
-  while (!isInt(x) && guard < 60) { a = ri(2, 9); b = ri(2, 9); c = ri(2, 9); x = a * c / b; guard++; }
-  if (!isInt(x)) { a = 2; b = 2; c = 6; x = 6; }
-  const q = N("פתרו את הפרופורציה:<br>" + em(a + "/" + b + " = ?/" + c), x,
-    "בכפל בהצלבה: " + a + " × " + c + " = " + b + "x" + " → x = " + (a * c) + " ÷ " + b + " = " + x + ".",
+  let leftNum = ri(2, 9), leftDen = ri(2, 9), rightDen = ri(2, 9), x = leftNum * rightDen / leftDen, guard = 0;
+  while ((leftNum === leftDen || !isInt(x)) && guard < 60) {
+    leftNum = ri(2, 9);
+    leftDen = ri(2, 9);
+    rightDen = ri(2, 9);
+    x = leftNum * rightDen / leftDen;
+    guard++;
+  }
+  if (leftNum === leftDen || !isInt(x)) { leftNum = 2; leftDen = 3; rightDen = 6; x = 4; }
+  const q = N("פתרו את הפרופורציה:<br>" + em(leftNum + "/" + leftDen + " = ?/" + rightDen), x,
+    "בכפל בהצלבה: " + leftDen + "x" + " = " + leftNum + " × " + rightDen + " → x = " + (leftNum * rightDen) + " ÷ " + leftDen + " = " + x + ".",
     "הכפילו בהצלבה ואז חלקו.");
-  q.signature = "proportion|" + a + "|" + b + "|" + c;
+  q.signature = "proportion|" + leftNum + "|" + leftDen + "|" + rightDen;
   return q;
 });
 
