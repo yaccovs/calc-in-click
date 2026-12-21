@@ -154,11 +154,335 @@ function fmtMathText(text) {
   return out;
 }
 
-/* ממיר סימני ^ לחזקות עיליות רק בטקסט, בלי לגעת בתגיות HTML */
+/* ============================================================
+   תצוגה מתמטית עשירה — שברים, שורשים, חזקות ומדדים
+   פועלת בשלב התצוגה בלבד, על טקסט שבתוך תגיות HTML.
+   ============================================================ */
+
+const MATH_SUP_MAP = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+  "⁺": "+", "⁻": "−", "⁼": "=", "⁽": "(", "⁾": ")",
+  "ⁿ": "n", "ⁱ": "i", "ᵐ": "m", "ˣ": "x", "ʸ": "y", "ᵏ": "k", "ˡ": "l", "ʰ": "h", "ʲ": "j",
+  "ᵃ": "a", "ᵇ": "b", "ᶜ": "c", "ᵈ": "d", "ᵉ": "e", "ᶠ": "f", "ᵍ": "g", "ᵒ": "o", "ᵖ": "p",
+  "ʳ": "r", "ˢ": "s", "ᵗ": "t", "ᵘ": "u", "ᵛ": "v", "ʷ": "w", "ᶻ": "z",
+  "ᴬ": "A", "ᴮ": "B", "ᴰ": "D", "ᴱ": "E", "ᴳ": "G", "ᴴ": "H", "ᴵ": "I", "ᴶ": "J", "ᴷ": "K",
+  "ᴸ": "L", "ᴹ": "M", "ᴺ": "N", "ᴼ": "O", "ᴾ": "P", "ᴿ": "R", "ᵀ": "T", "ᵁ": "U", "ⱽ": "V", "ᵂ": "W",
+  "ᵝ": "β", "ᶿ": "θ", "ᵞ": "γ", "ᵟ": "δ", "ᵠ": "φ", "ᵡ": "χ"
+};
+const MATH_SUB_MAP = {
+  "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
+  "₊": "+", "₋": "−", "₌": "=", "₍": "(", "₎": ")",
+  "ₐ": "a", "ₑ": "e", "ₒ": "o", "ₓ": "x", "ₕ": "h", "ₖ": "k", "ₗ": "l", "ₘ": "m", "ₙ": "n",
+  "ₚ": "p", "ₛ": "s", "ₜ": "t", "ᵢ": "i", "ᵣ": "r", "ᵤ": "u", "ᵥ": "v", "ⱼ": "j",
+  "ᵦ": "β", "ᵧ": "γ", "ᵨ": "ρ", "ᵩ": "φ", "ᵪ": "χ"
+};
+const MATH_FUNCS = ["arcsin", "arccos", "arctan", "sin", "cos", "tan", "cot", "sec", "csc", "log", "ln", "lim", "max", "min", "exp", "sqrt"];
+const MATH_GREEK = "αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩϕϑ∞";
+
+function mathIsSupChar(ch) { return !!MATH_SUP_MAP[ch]; }
+function mathIsSubChar(ch) { return !!MATH_SUB_MAP[ch]; }
+function mathMapRun(run, map) {
+  let out = "";
+  for (let i = 0; i < run.length; i++) out += map[run[i]] || run[i];
+  return out;
+}
+function mathIsGreek(ch) { return ch && MATH_GREEK.indexOf(ch) !== -1; }
+function mathIsLetter(ch) { return !!ch && (/[A-Za-z]/.test(ch) || mathIsGreek(ch)); }
+function mathIsEntityAt(s, i) {
+  return /^&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);/.exec(s.slice(i));
+}
+
+function mathBalancedEnd(s, i, open, close) {
+  if (s[i] !== open) return -1;
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === open) depth++;
+    else if (s[j] === close) {
+      depth--;
+      if (depth === 0) return j + 1;
+    }
+  }
+  return -1;
+}
+
+function mathFunctionAt(s, i) {
+  for (let k = 0; k < MATH_FUNCS.length; k++) {
+    const fn = MATH_FUNCS[k];
+    if (s.substr(i, fn.length) !== fn) continue;
+    const before = s[i - 1], after = s[i + fn.length];
+    if (before && /[A-Za-z]/.test(before)) continue;
+    if (after && /[A-Za-z]/.test(after)) continue;
+    return fn;
+  }
+  return null;
+}
+
+function mathStartsAtom(s, i) {
+  const c = s[i];
+  if (!c) return false;
+  if (c === "(" || c === "√" || c === "∛" || c === "∜") return true;
+  if (c === "?") return true;
+  if (/[0-9]/.test(c)) return true;
+  if (mathIsGreek(c)) return true;
+  if (/[A-Za-z]/.test(c)) {
+    if (i > 0 && /[A-Za-z]/.test(s[i - 1])) return false;
+    if (mathFunctionAt(s, i)) return true;
+    if (/[A-Za-z]/.test(s[i + 1] || "")) return false;
+    return true;
+  }
+  return false;
+}
+
+/* קורא מעריך של ^ או _{...} ומחזיר את סוף הביטוי */
+function mathExponentEnd(s, i) {
+  if (s[i] === "{") return mathBalancedEnd(s, i, "{", "}");
+  if (s[i] === "(") return mathBalancedEnd(s, i, "(", ")");
+  let j = i;
+  if (s[j] === "−" || s[j] === "-") j++;
+  const m = /^(?:\d+|[A-Za-z?])/.exec(s.slice(j));
+  if (m) return j + m[0].length;
+  while (mathIsSupChar(s[j])) j++;
+  return j > i ? j : -1;
+}
+
+function mathSubscriptEnd(s, i) {
+  if (s[i] === "{") return mathBalancedEnd(s, i, "{", "}");
+  const m = /^[A-Za-z0-9]+/.exec(s.slice(i));
+  if (m) return i + m[0].length;
+  if (mathIsGreek(s[i])) return i + 1;
+  return -1;
+}
+
+function mathIsSubscriptContext(s, i) {
+  if (i <= 0) return false;
+  const prev = s[i - 1];
+  if (prev === ")" || mathIsGreek(prev) || mathIsSupChar(prev) || mathIsSubChar(prev)) return true;
+  if (!/[A-Za-z]/.test(prev)) return false;
+  let start = i - 1;
+  while (start > 0 && /[A-Za-z]/.test(s[start - 1])) start--;
+  const word = s.slice(start, i);
+  if (word.length === 1) return true;
+  return MATH_FUNCS.indexOf(word) !== -1;
+}
+
+/* סוף אטום בודד: מספר, משתנה, פונקציה, סוגריים או שורש */
+function mathAtomEnd(s, i) {
+  if (!s[i]) return -1;
+  let end = -1;
+  if (s[i] === "(") {
+    end = mathBalancedEnd(s, i, "(", ")");
+  } else if (s[i] === "√" || s[i] === "∛" || s[i] === "∜") {
+    let j = i + 1;
+    if (s[j] === "(") {
+      const g = mathBalancedEnd(s, j, "(", ")");
+      if (g > 0) end = g;
+    } else {
+      const inner = mathAtomEnd(s, j);
+      if (inner > j) end = inner;
+    }
+  } else if (s[i] === "?") {
+    end = i + 1;
+  } else if (/[0-9]/.test(s[i])) {
+    const m = /^\d+(?:,\d+)*(?:\.\d+)?/.exec(s.slice(i));
+    if (m) end = i + m[0].length;
+  } else if ((s[i] === "Δ" || s[i] === "δ") && /[A-Za-z]/.test(s[i + 1] || "")) {
+    end = i + 2;
+  } else if (mathIsGreek(s[i])) {
+    end = i + 1;
+  } else {
+    const fn = mathFunctionAt(s, i);
+    if (fn) end = i + fn.length;
+    else if (/[A-Za-z]/.test(s[i]) && !/[A-Za-z]/.test(s[i + 1] || "")) end = i + 1;
+  }
+  if (end <= i) return -1;
+  /* סיומות: חזקות, מדדים, עצרת, גרש, סימני יוניקוד עיליים/תחתיים */
+  for (;;) {
+    const c = s[end];
+    if (!c) break;
+    if (mathIsSupChar(c) || mathIsSubChar(c)) {
+      while (mathIsSupChar(s[end]) || mathIsSubChar(s[end])) end++;
+      continue;
+    }
+    if (c === "'" || c === "′" || c === "!") { end++; continue; }
+    if (c === "_") {
+      const e = mathSubscriptEnd(s, end + 1);
+      if (e > end + 1) { end = e; continue; }
+    }
+    if (c === "^") {
+      const e = mathExponentEnd(s, end + 1);
+      if (e > end + 1) { end = e; continue; }
+    }
+    break;
+  }
+  return end;
+}
+
+/* רצף גורמים כגון 100·101, n(a+b) או sin x — לצורך זיהוי שבר */
+function mathFactorsForward(s, i) {
+  if (!mathStartsAtom(s, i)) return null;
+  let pos = mathAtomEnd(s, i);
+  if (pos <= i) return null;
+  let lastWasFunc = !!mathFunctionAt(s, i);
+  for (;;) {
+    const at = pos;
+    let k = pos;
+    while (s[k] === " ") k++;
+    const spaced = k > at;
+    if (s[k] === "·" || s[k] === "×" || s[k] === "*" || s[k] === "⋅") {
+      let m = k + 1;
+      while (s[m] === " ") m++;
+      if (!mathStartsAtom(s, m)) break;
+      const next = mathAtomEnd(s, m);
+      if (next <= m) break;
+      lastWasFunc = !!mathFunctionAt(s, m);
+      pos = next;
+      continue;
+    }
+    if (spaced && lastWasFunc && mathStartsAtom(s, k)) {
+      const next = mathAtomEnd(s, k);
+      if (next > k) { lastWasFunc = !!mathFunctionAt(s, k); pos = next; continue; }
+    }
+    if (!spaced && mathStartsAtom(s, at)) {
+      const next = mathAtomEnd(s, at);
+      if (next > at) { lastWasFunc = !!mathFunctionAt(s, at); pos = next; continue; }
+    }
+    break;
+  }
+  return { start: i, end: pos, raw: s.slice(i, pos) };
+}
+
+function mathStripOuterParens(raw) {
+  let s = raw;
+  while (s.length > 1 && s[0] === "(" && mathBalancedEnd(s, 0, "(", ")") === s.length) {
+    s = s.slice(1, -1);
+  }
+  return s;
+}
+
+/* ממיר a/b לשבר מוערם, כולל מונה/מכנה מורכבים */
+function mathFractionAt(s, i) {
+  if (i > 0) {
+    const prev = s[i - 1];
+    if (/[A-Za-z0-9]/.test(prev) || prev === ")" || prev === "_" || mathIsSupChar(prev) || mathIsSubChar(prev)) return null;
+  }
+  let start = i, sign = "";
+  if (s[i] === "−" || s[i] === "-") {
+    if (!mathStartsAtom(s, i + 1)) return null;
+    sign = "−";
+    start = i + 1;
+  }
+  if (!mathStartsAtom(s, start)) return null;
+  const left = mathFactorsForward(s, start);
+  if (!left) return null;
+  let slash = left.end;
+  while (s[slash] === " ") slash++;
+  if (s[slash] !== "/") return null;
+  if (s[slash + 1] === "/" || s[slash - 1] === ":" || s[slash + 1] === "/") return null;
+  let dstart = slash + 1;
+  while (s[dstart] === " ") dstart++;
+  if (!mathStartsAtom(s, dstart)) return null;
+  const right = mathFactorsForward(s, dstart);
+  if (!right) return null;
+  let leftRaw = left.raw, rightRaw = right.raw;
+  if (!leftRaw || !rightRaw) return null;
+  if (leftRaw.length > 140 || rightRaw.length > 140) return null;
+  if (/[\u0590-\u05FF]/.test(leftRaw + rightRaw)) return null;
+  let outerSign = sign;
+  if (/^[−-]/.test(leftRaw)) {
+    outerSign = "−";
+    leftRaw = leftRaw.slice(1);
+  }
+  const numHTML = renderMathText(mathStripOuterParens(leftRaw));
+  const denHTML = renderMathText(mathStripOuterParens(rightRaw));
+  let html = '<span class="frac math-frac" dir="ltr"><span class="num">' + numHTML
+    + '</span><span class="den">' + denHTML + "</span></span>";
+  if (outerSign) html = outerSign + html;
+  return { html: html, end: right.end };
+}
+
+/* ממיר טקסט (ללא תגיות) לתוכן מתמטי עשיר */
+function renderMathText(text) {
+  const s = String(text == null ? "" : text);
+  let out = "", i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    const ent = ch === "&" ? mathIsEntityAt(s, i) : null;
+    if (ent) { out += ent[0]; i += ent[0].length; continue; }
+
+    /* שבר a/b — נבדק לפני שורש כי √3/2 הוא (√3)/2 */
+    if (ch === "√" || ch === "∛" || ch === "∜" || ch === "(" || ch === "?" || /[0-9]/.test(ch) || mathIsLetter(ch) || ch === "−" || ch === "-") {
+      const frac = mathFractionAt(s, i);
+      if (frac) { out += frac.html; i = frac.end; continue; }
+    }
+
+    if (mathIsSupChar(ch)) {
+      let j = i;
+      while (j < s.length && mathIsSupChar(s[j])) j++;
+      out += "<sup>" + mathMapRun(s.slice(i, j), MATH_SUP_MAP) + "</sup>";
+      i = j;
+      continue;
+    }
+    if (mathIsSubChar(ch)) {
+      let j = i;
+      while (j < s.length && mathIsSubChar(s[j])) j++;
+      out += "<sub>" + mathMapRun(s.slice(i, j), MATH_SUB_MAP) + "</sub>";
+      i = j;
+      continue;
+    }
+
+    if (ch === "√" || ch === "∛" || ch === "∜") {
+      let j = i + 1;
+      let inner = null;
+      if (s[j] === "(") {
+        const g = mathBalancedEnd(s, j, "(", ")");
+        if (g > 0) { inner = s.slice(j + 1, g - 1); j = g; }
+      } else {
+        const e = mathAtomEnd(s, j);
+        if (e > j) { inner = s.slice(j, e); j = e; }
+      }
+      if (inner != null) {
+        out += '<span class="math-sqrt" dir="ltr"><span class="math-sqrt-sign">' + ch
+          + '</span><span class="math-sqrt-body">' + renderMathText(inner) + "</span></span>";
+        i = j;
+        continue;
+      }
+    }
+
+    if (ch === "^") {
+      const e = mathExponentEnd(s, i + 1);
+      if (e > i + 1) {
+        let exp = s.slice(i + 1, e);
+        if ((exp[0] === "{" && exp[exp.length - 1] === "}") || (exp[0] === "(" && exp[exp.length - 1] === ")")) {
+          exp = exp.slice(1, -1);
+        }
+        out += "<sup>" + renderMathText(exp) + "</sup>";
+        i = e;
+        continue;
+      }
+    }
+
+    if (ch === "_" && mathIsSubscriptContext(s, i)) {
+      const e = mathSubscriptEnd(s, i + 1);
+      if (e > i + 1) {
+        let sub = s.slice(i + 1, e);
+        if (sub[0] === "{" && sub[sub.length - 1] === "}") sub = sub.slice(1, -1);
+        out += "<sub>" + renderMathText(sub) + "</sub>";
+        i = e;
+        continue;
+      }
+    }
+
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+/* ממיר טקסט/HTML לתצוגה מתמטית עשירה, בלי לגעת בתגיות HTML */
 function fmtMathHTML(html) {
   const parts = String(html == null ? "" : html).split(/(<[^>]*>)/);
   for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 0) parts[i] = fmtMathText(parts[i]);
+    if (i % 2 === 0) parts[i] = renderMathText(parts[i]);
   }
   return parts.join("");
 }

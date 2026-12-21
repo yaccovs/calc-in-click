@@ -30,7 +30,7 @@ load("gen-utils.js");
 load("generators.js");
 for (let g = 3; g <= 11; g++) load("data-g" + g + ".js");
 
-const api = vm.runInContext("({ CURRICULUM, GEN, ACHIEVEMENTS, GRADES_META, GRADE_META_MAP, buildIndex, getGradeTopics, getNextTopic, getPrevTopic, starsFor, fracAns, topicProgress })", ctx);
+const api = vm.runInContext("({ CURRICULUM, GEN, ACHIEVEMENTS, GRADES_META, GRADE_META_MAP, buildIndex, getGradeTopics, getNextTopic, getPrevTopic, starsFor, fracAns, topicProgress, fmtMathHTML })", ctx);
 vm.runInContext("buildIndex()", ctx);
 const idx = vm.runInContext("({ CUR_TOPICS, TOPIC_BY_ID, GRADE_TOPICS })", ctx);
 
@@ -210,6 +210,22 @@ api.ACHIEVEMENTS.forEach(function (a) {
 ok(api.starsFor(95) === 3 && api.starsFor(80) === 2 && api.starsFor(60) === 1 && api.starsFor(10) === 0, "starsFor לא תקין");
 ok(api.fracAns(2, 4) === "1/2", "fracAns(2,4) צריך להיות 1/2, נמצא " + api.fracAns(2, 4));
 ok(api.topicProgress({ best: 72 }) === 72 && api.topicProgress(null) === 0, "topicProgress לא תקין");
+
+/* ---------- תצוגה מתמטית עשירה ---------- */
+const mh = function (s) { return api.fmtMathHTML(s); };
+const frac34 = mh("3/4");
+ok(frac34.indexOf('class="frac') !== -1 && frac34.indexOf(">3<") !== -1 && frac34.indexOf(">4<") !== -1, "שבר 3/4 לא הומר לשבר מוערם: " + frac34);
+ok(mh("(x²−9)/(x−3)").indexOf("<sup>2</sup>") !== -1 && mh("(x²−9)/(x−3)").indexOf(">x<sup>2</sup>−9<") !== -1, "שבר אלגברי לא הומר כראוי");
+ok((mh("1/(1−1/2)").match(/class="frac/g) || []).length === 2, "שבר מקונן לא הומר כראוי");
+ok(mh("√3/2").indexOf("math-sqrt") !== -1 && mh("√3/2").indexOf("frac") !== -1, "√3/2 לא הוצג כשורש בתוך שבר");
+const rootEx = mh("√(x² + 1)");
+ok(rootEx.indexOf("math-sqrt") !== -1 && rootEx.indexOf("math-sqrt-body") !== -1 && rootEx.indexOf("x<sup>2</sup> + 1") !== -1, "שורש עם מעל הקו לא הומר כראוי: " + rootEx);
+ok(mh("x^2 + y^(n+1)") === "x<sup>2</sup> + y<sup>n+1</sup>", "חזקות ^ לא הומרו כראוי");
+ok(mh("a⁻ⁿ = 1/aⁿ").indexOf("a<sup>−n</sup>") !== -1, "חזקות יוניקוד לא הומרו כראוי");
+ok(mh("log_b(x)") === "log<sub>b</sub>(x)", "מדד תחתון לא הומר כראוי");
+ok(mh("מונה / מכנה") === "מונה / מכנה" && mh("למקסם/למזער") === "למקסם/למזער", "טקסט עברי עם / הומר בטעות לשבר");
+ok(mh("<b>3/4</b> &lt; 1") === '<b>' + mh("3/4") + "</b> &lt; 1", "תגיות HTML או ישויות דו־כיווניות נפגעו");
+ok(mh("?/8").indexOf(">?<") !== -1 && mh("?/8").indexOf(">8<") !== -1, "שבר עם נעלם ? לא הומר כראוי");
 
 /* ---------- סיכום ---------- */
 console.log("");
