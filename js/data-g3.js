@@ -209,7 +209,25 @@ CURRICULUM.push({
           "<span class='expr' dir='ltr'>3 m = 300 cm</span>"),
         _s("היקף ושטח",
           "<p>ה־<b>היקף</b> הוא אורך המסלול סביב הצורה; ה־<b>שטח</b> הוא כמה \"מקום\" היא מכסה. במלבן: היקף = <span class='expr' dir='ltr'>2 × (אורך + רוחב)</span>, שטח = <span class='expr' dir='ltr'>אורך × רוחב</span>.</p>",
-          "מלבן 5 ס״מ על 3 ס״מ: היקף = 16 ס״מ, שטח = 15 סמ״ר.")
+          "מלבן 5 ס״מ על 3 ס״מ: היקף = 16 ס״מ, שטח = 15 סמ״ר.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 360 245" xmlns="http://www.w3.org/2000/svg">
+            <rect class="geo-shape" x="70" y="35" width="220" height="132" rx="2"/>
+            <line class="geo-tick" x1="62" y1="35" x2="78" y2="35"/>
+            <line class="geo-tick" x1="62" y1="167" x2="78" y2="167"/>
+            <line class="geo-dim" x1="70" y1="177" x2="70" y2="214"/>
+            <line class="geo-dim" x1="290" y1="177" x2="290" y2="214"/>
+            <line class="geo-dim" x1="75" y1="207" x2="285" y2="207"/>
+            <path class="geo-arrow" d="M 70 207 L 82 202 L 82 212 Z"/>
+            <path class="geo-arrow" d="M 290 207 L 278 202 L 278 212 Z"/>
+            <text class="geo-label-lg" x="180" y="232" text-anchor="middle">5</text>
+            <line class="geo-dim" x1="32" y1="35" x2="33" y2="35"/>
+            <line class="geo-dim" x1="42" y1="35" x2="58" y2="35"/>
+            <line class="geo-dim" x1="42" y1="167" x2="58" y2="167"/>
+            <line class="geo-dim" x1="42" y1="40" x2="42" y2="162"/>
+            <path class="geo-arrow" d="M 42 35 L 37 47 L 47 47 Z"/>
+            <path class="geo-arrow" d="M 42 167 L 37 155 L 47 155 Z"/>
+            <text class="geo-label-lg" x="25" y="106" text-anchor="middle">3</text>
+          </svg>`, "מלבן שאורכו 5 ס״מ ורוחבו 3 ס״מ: שטח <span class='expr' dir='ltr'>5 × 3 = 15</span> סמ״ר, היקף <span class='expr' dir='ltr'>2 × (5 + 3) = 16</span> ס״מ.", "מלבן עם מידות אורך 5 ורוחב 3"))
       ],
       examples: [
         _ex("כמה סנטימטרים יש ב־4 מטרים?",

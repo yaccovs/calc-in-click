@@ -65,8 +65,13 @@ const GRADE_NAMES = {
 
 /* ---------- עזרי כתיבה לקבצי התוכן (מקצרים את הנתונים) ---------- */
 
-function _s(title, body, example) {
-  return example ? { title: title, body: body, example: example } : { title: title, body: body };
+function _s(title, body, example, figure) {
+  const out = example ? { title: title, body: body, example: example } : { title: title, body: body };
+  if (figure) out.figure = figure;
+  return out;
+}
+function _fig(svg, caption, alt) {
+  return { svg: svg, caption: caption || "", alt: alt || caption || "איור גאומטרי" };
 }
 function _f(label, expr) {
   return { label: label, expr: expr };

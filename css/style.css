@@ -538,6 +538,56 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 1.5em 0; }
   color: var(--brand); background: var(--surface); padding: .1rem .45rem; border-radius: 5px; margin-inline-end: 6px;
 }
 
+/* ---------- איורי גאומטריה ---------- */
+.lesson-figures {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px; margin: 16px 0 4px;
+}
+.lesson-figure {
+  margin: 16px 0 4px; padding: 14px; border: 1px solid var(--border);
+  border-radius: 14px; background: var(--surface-2); text-align: center;
+}
+.lesson-figures .lesson-figure { margin: 0; }
+.lesson-figure figcaption {
+  margin-top: 8px; color: var(--muted); font-size: .82rem; line-height: 1.5;
+}
+.geo-svg {
+  display: block; width: 100%; height: auto; max-width: 520px;
+  margin-inline: auto; direction: ltr; overflow: visible;
+}
+.lesson-figures .geo-svg { max-width: 360px; }
+.geo-svg text { font-family: var(--font-math); user-select: none; }
+.geo-grid { fill: none; stroke: var(--border); stroke-width: 1; }
+.geo-axis { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-linecap: round; }
+.geo-axis-arrow { fill: var(--muted); stroke: none; }
+.geo-arrow { fill: var(--muted); stroke: none; }
+.geo-arrow-brand { fill: var(--brand); stroke: none; }
+.geo-shape { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.geo-shape-2 { fill: var(--brand-soft-2); stroke: var(--brand-2); stroke-width: 2; stroke-linejoin: round; }
+.geo-shape-warm { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 2; stroke-linejoin: round; }
+.geo-shape-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; stroke-linejoin: round; }
+.geo-ring { fill: none; stroke: var(--brand); stroke-width: 2; }
+.geo-sector { fill: var(--brand-soft-2); stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.geo-line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.geo-line-2 { fill: none; stroke: var(--brand-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.geo-curve { fill: none; stroke: var(--brand-2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.geo-aux { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; stroke-linecap: round; }
+.geo-dim { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; }
+.geo-tick { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; }
+.geo-point { fill: var(--brand); stroke: var(--surface); stroke-width: 1.5; }
+.geo-point-2 { fill: var(--brand-2); stroke: var(--surface); stroke-width: 1.5; }
+.geo-point-warm { fill: var(--warn); stroke: var(--surface); stroke-width: 1.5; }
+.geo-origin { fill: var(--muted); }
+.geo-angle { fill: none; stroke: var(--warn); stroke-width: 1.8; stroke-linecap: round; }
+.geo-angle-2 { fill: none; stroke: var(--ok); stroke-width: 1.8; stroke-linecap: round; }
+.geo-right { fill: none; stroke: var(--err); stroke-width: 1.8; stroke-linejoin: round; }
+.geo-label { fill: var(--text); font-size: 13px; font-weight: 600; }
+.geo-label-lg { fill: var(--text); font-size: 16px; font-weight: 700; }
+.geo-label-muted { fill: var(--muted); font-size: 11px; font-weight: 500; }
+.geo-label-brand { fill: var(--brand); font-size: 13px; font-weight: 700; }
+.geo-label-2 { fill: var(--brand-2); font-size: 13px; font-weight: 700; }
+.geo-label-warm { fill: var(--warn); font-size: 12px; font-weight: 700; }
+
 /* ---------- דוגמאות פתורות ---------- */
 .worked {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);

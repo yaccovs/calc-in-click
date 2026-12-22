@@ -62,7 +62,25 @@ CURRICULUM.push({
           "<span class='expr' dir='ltr'>y = x²</span> — פרבולה עם קודקוד בראשית."),
         _s("הקודקוד וציר הסימטריה",
           "<p>קואורדינטת ה־x של הקודקוד היא <span class='expr' dir='ltr'>x = −b / 2a</span>, והוא יושב על ציר הסימטריה של הפרבולה. מציבים כדי למצוא את ה־y של הקודקוד.</p>",
-          "<span class='expr' dir='ltr'>y = x² − 4x</span>: x_k = 4/2 = 2, y_k = 4 − 8 = −4 → קודקוד (2, −4).")
+          "<span class='expr' dir='ltr'>y = x² − 4x</span>: x_k = 4/2 = 2, y_k = 4 − 8 = −4 → קודקוד (2, −4).",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="112" y1="110" x2="305" y2="110"/>
+            <path class="geo-axis-arrow" d="M 315 110 L 303 105 L 303 115 Z"/>
+            <line class="geo-axis" x1="150" y1="275" x2="150" y2="20"/>
+            <path class="geo-axis-arrow" d="M 150 10 L 145 22 L 155 22 Z"/>
+            <line class="geo-aux" x1="210" y1="20" x2="210" y2="245"/>
+            <path class="geo-curve" d="M 138.0 57.2 L 141.0 71.3 L 144.0 84.8 L 147.0 97.7 L 150.0 110.0 L 153.0 121.7 L 156.0 132.8 L 159.0 143.3 L 162.0 153.2 L 165.0 162.5 L 168.0 171.2 L 171.0 179.3 L 174.0 186.8 L 177.0 193.7 L 180.0 200.0 L 183.0 205.7 L 186.0 210.8 L 189.0 215.3 L 192.0 219.2 L 195.0 222.5 L 198.0 225.2 L 201.0 227.3 L 204.0 228.8 L 207.0 229.7 L 210.0 230.0 L 213.0 229.7 L 216.0 228.8 L 219.0 227.3 L 222.0 225.2 L 225.0 222.5 L 228.0 219.2 L 231.0 215.3 L 234.0 210.8 L 237.0 205.7 L 240.0 200.0 L 243.0 193.7 L 246.0 186.8 L 249.0 179.3 L 252.0 171.2 L 255.0 162.5 L 258.0 153.2 L 261.0 143.3 L 264.0 132.8 L 267.0 121.7 L 270.0 110.0 L 273.0 97.7 L 276.0 84.8 L 279.0 71.3 L 282.0 57.2"/>
+            <circle class="geo-point" cx="150" cy="110" r="4"/>
+            <circle class="geo-point" cx="270" cy="110" r="4"/>
+            <circle class="geo-point-2" cx="210" cy="230" r="4.5"/>
+            <text class="geo-label-2" x="120" y="42" text-anchor="start">y = x² − 4x</text>
+            <text class="geo-label-muted" x="218" y="35" text-anchor="start">x = 2</text>
+            <text class="geo-label-muted" x="140" y="235" text-anchor="end">−4</text>
+            <text class="geo-label-muted" x="270" y="128" text-anchor="middle">4</text>
+            <text class="geo-label-muted" x="222" y="249" text-anchor="start">(2, −4)</text>
+            <text class="geo-label-muted" x="318" y="126" text-anchor="middle">x</text>
+            <text class="geo-label-muted" x="164" y="25" text-anchor="start">y</text>
+          </svg>`, "הגרף של <span class='expr' dir='ltr'>y = x² − 4x</span>: קודקוד <span class='expr' dir='ltr'>(2, −4)</span>, חיתוכים עם ציר x ב־0 וב־4, וציר סימטריה <span class='expr' dir='ltr'>x = 2</span>.", "גרף פרבולה y=x²-4x עם קודקוד, חיתוכי צירים וציר סימטריה")
       ],
       examples: [
         _ex("מהי קואורדינטת ה־x של קודקוד <span class='expr' dir='ltr'>y = x² − 6x</span>?",
@@ -134,10 +152,29 @@ CURRICULUM.push({
       sections: [
         _s("רדיוס, קוטר והיקף",
           "<p>הקוטר הוא ציר העובר במרכז וקצוותיו על המעגל: קוטר = <span class='expr' dir='ltr'>2r</span>. היקף מעגל הוא <span class='expr' dir='ltr'>C = 2πr</span>, ושטחו <span class='expr' dir='ltr'>S = πr²</span>.</p>",
-          "רדיוס 5: היקף 10π, שטח 25π."),
+          "רדיוס 5: היקף 10π, שטח 25π.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg">
+            <circle class="geo-ring" cx="180" cy="135" r="90"/>
+            <line class="geo-line-2" x1="90" y1="135" x2="270" y2="135"/>
+            <line class="geo-line" x1="180" y1="135" x2="243.6" y2="71.4"/>
+            <circle class="geo-point" cx="180" cy="135" r="4"/>
+            <circle class="geo-point" cx="90" cy="135" r="3.5"/>
+            <circle class="geo-point" cx="270" cy="135" r="3.5"/>
+            <circle class="geo-point-2" cx="243.6" cy="71.4" r="3.5"/>
+            <text class="geo-label" x="166" y="128" text-anchor="end">O</text>
+            <text class="geo-label-2" x="180" y="160" text-anchor="middle">d = 2r</text>
+            <text class="geo-label-brand" x="222" y="94" text-anchor="start">r</text>
+          </svg>`, "במעגל: הקוטר עובר במרכז ואורכו <span class='expr' dir='ltr'>d = 2r</span>; ההיקף <span class='expr' dir='ltr'>C = 2πr</span> והשטח <span class='expr' dir='ltr'>S = πr²</span>.", "מעגל עם مركز, קוטר אופקי ורדיוס אלכסוני"),
         _s("זוויות במעגל",
           "<p>מעגל שלם הוא <span class='expr' dir='ltr'>360°</span>. זווית מרכזית נמדדת ביחס לקשת שעליה היא נשענת, ואורך הקשת פרופורציוני לזווית.</p>",
-          "קשת של 90° היא רבע מההיקף.")
+          "קשת של 90° היא רבע מההיקף.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+            <circle class="geo-ring" cx="180" cy="140" r="90"/>
+            <path class="geo-sector" d="M 180 140 L 270 140 A 90 90 0 0 0 180 50 Z"/>
+            <path class="geo-right" d="M 180 140 L 198 140 L 198 122 L 180 122"/>
+            <text class="geo-label-warm" x="216" y="110" text-anchor="start">90°</text>
+            <text class="geo-label" x="170" y="154" text-anchor="end">O</text>
+          </svg>`, "זווית מרכזית של <span class='expr' dir='ltr'>90°</span> חותכת קשת שהיא רבע מהמעגל.", "מעגל עם גזרה בת 90 מעלות")
       ],
       examples: [
         _ex("מהו היקף מעגל שרדיוסו 7?",
@@ -172,7 +209,16 @@ CURRICULUM.push({
       sections: [
         _s("שלושת היחסים",
           "<p>במשולש ישר־זווית, ביחס לזווית θ: <span class='expr' dir='ltr'>sin θ = ממול/יתר</span>, <span class='expr' dir='ltr'>cos θ = סמוך/יתר</span>, <span class='expr' dir='ltr'>tan θ = ממול/סמוך</span>. היתר תמיד המכנה ל־sin ול־cos.</p>",
-          "שלשה 3-4-5: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4."),
+          "שלשה 3-4-5: sin θ = 3/5, cos θ = 4/5, tan θ = 3/4.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape" points="100,200 260,200 100,80"/>
+            <path class="geo-right" d="M 100 200 L 116 200 L 116 184 L 100 184"/>
+            <path class="geo-angle" d="M 226 200 A 34 34 0 0 1 232.8 179.6"/>
+            <text class="geo-label-brand" x="202" y="184" text-anchor="middle" font-style="italic">θ</text>
+            <text class="geo-label" x="84" y="146" text-anchor="middle">3</text>
+            <text class="geo-label" x="180" y="222" text-anchor="middle">4</text>
+            <text class="geo-label" x="165" y="148" text-anchor="middle">5</text>
+          </svg>`, "במשולש ישר־זווית עם ניצבים 3 ו־4 ויתר 5, ביחס לזווית θ: <span class='expr' dir='ltr'>sin θ = 3/5</span>, <span class='expr' dir='ltr'>cos θ = 4/5</span>, <span class='expr' dir='ltr'>tan θ = 3/4</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4, יתר 5 וזווית θ מסומנת"),
         _s("זוויות מיוחדות",
           "<p>יש ערכים שכדאי לדעת בעל פה: <span class='expr' dir='ltr'>sin 30° = 1/2</span>, <span class='expr' dir='ltr'>sin 45° = √2/2</span>, <span class='expr' dir='ltr'>sin 60° = √3/2</span>, ו־<span class='expr' dir='ltr'>tan 45° = 1</span>.</p>",
           "cos 30° = √3/2; cos 60° = 1/2.")

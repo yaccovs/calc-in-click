@@ -209,7 +209,31 @@ CURRICULUM.push({
       sections: [
         _s("נפח תיבה",
           "<p>ה־<b>נפח</b> הוא כמה מקום תופס גוף תלת־ממדי. בתיבה: <span class='expr' dir='ltr'>V = אורך × רוחב × גובה</span>. נפח נמדד ביחידות כמו סנטימטר מעוקב (סמ״ק), וליטר אחד שווה 1,000 סמ״ק.</p>",
-          "תיבה 5×4×3 ס״מ: נפח = 60 סמ״ק = 0.06 ליטר."),
+          "תיבה 5×4×3 ס״מ: נפח = 60 סמ״ק = 0.06 ליטר.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 360 275" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape" points="70,105 250,105 250,213 70,213"/>
+            <polygon class="geo-shape-2" points="70,105 250,105 314,55 134,55"/>
+            <polygon class="geo-shape-warm" points="250,105 314,55 314,163 250,213"/>
+            <path class="geo-aux" d="M 134 163 L 70 213 M 134 163 L 134 55 M 134 163 L 314 163"/>
+            <line class="geo-dim" x1="70" y1="218" x2="70" y2="246"/>
+            <line class="geo-dim" x1="250" y1="218" x2="250" y2="246"/>
+            <line class="geo-dim" x1="76" y1="238" x2="244" y2="238"/>
+            <path class="geo-arrow" d="M 70 238 L 82 233 L 82 243 Z"/>
+            <path class="geo-arrow" d="M 250 238 L 238 233 L 238 243 Z"/>
+            <text class="geo-label-lg" x="160" y="261" text-anchor="middle">5</text>
+            <line class="geo-dim" x1="60" y1="105" x2="42" y2="105"/>
+            <line class="geo-dim" x1="60" y1="213" x2="42" y2="213"/>
+            <line class="geo-dim" x1="48" y1="110" x2="48" y2="208"/>
+            <path class="geo-arrow" d="M 48 105 L 43 117 L 53 117 Z"/>
+            <path class="geo-arrow" d="M 48 213 L 43 201 L 53 201 Z"/>
+            <text class="geo-label-lg" x="29" y="164" text-anchor="middle">3</text>
+            <line class="geo-dim" x1="260" y1="100" x2="268" y2="93"/>
+            <line class="geo-dim" x1="319" y1="51" x2="326" y2="46"/>
+            <line class="geo-dim" x1="268" y1="93" x2="326" y2="46"/>
+            <line class="geo-tick" x1="262.5" y1="91.9" x2="267.5" y2="98.1"/>
+            <line class="geo-tick" x1="326.5" y1="41.9" x2="331.5" y2="48.1"/>
+            <text class="geo-label-lg" x="303" y="64" text-anchor="middle">4</text>
+          </svg>`, "תיבה שאורכה 5, רוחבה 4 וגובהה 3 ס״מ: <span class='expr' dir='ltr'>V = 5 × 4 × 3 = 60</span> סמ״ק.", "תיבה תלת-ממדית עם מידות 5, 4 ו-3")),
         _s("מדדי מרכז ופיזור",
           "<p><b>ממוצע</b> = סכום הערכים חלקי מספרם. <b>חציון</b> = הערך האמצעי לאחר מיון. <b>טווח</b> = הגדול פחות הקטן. הממוצע מראה \"מרכז\", הטווח מראה כמה הנתונים מפוזרים.</p>",
           "5, 7, 8, 10, 20: ממוצע 10, חציון 8, טווח 15.")

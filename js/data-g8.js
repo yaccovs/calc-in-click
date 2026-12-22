@@ -135,7 +135,24 @@ CURRICULUM.push({
       sections: [
         _s("הצורה f(x) = mx + b",
           "<p>פונקציה קווית מתארת קו ישר. <b>m</b> הוא ה־<b>שיפוע</b> — כמה עולה ה־y כשהאיקס גדל ב־1. <b>b</b> הוא נקודת החיתוך עם ציר ה־y. הגרף שלה תמיד ישר.</p>",
-          "<span class='expr' dir='ltr'>f(x) = 2x + 3</span>: שיפוע 2, חותך את ציר y ב־3."),
+          "<span class='expr' dir='ltr'>f(x) = 2x + 3</span>: שיפוע 2, חותך את ציר y ב־3.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="65" y1="225" x2="280" y2="225"/>
+            <path class="geo-axis-arrow" d="M 290 225 L 278 220 L 278 230 Z"/>
+            <line class="geo-axis" x1="150" y1="278" x2="150" y2="20"/>
+            <path class="geo-axis-arrow" d="M 150 12 L 145 23 L 155 23 Z"/>
+            <line class="geo-line-2" x1="94" y1="253" x2="206" y2="29"/>
+            <line class="geo-aux" x1="150" y1="141" x2="178" y2="141"/>
+            <line class="geo-aux" x1="178" y1="141" x2="178" y2="85"/>
+            <path class="geo-right" d="M 178 141 L 168 141 L 168 131 L 178 131"/>
+            <circle class="geo-point" cx="150" cy="141" r="4"/>
+            <text class="geo-label-muted" x="62" y="54" text-anchor="start">y = 2x + 3</text>
+            <text class="geo-label-brand" x="140" y="136" text-anchor="end">b = 3</text>
+            <text class="geo-label-muted" x="164" y="160" text-anchor="middle">1</text>
+            <text class="geo-label-muted" x="188" y="118" text-anchor="start">2</text>
+            <text class="geo-label-muted" x="294" y="242" text-anchor="middle">x</text>
+            <text class="geo-label-muted" x="164" y="26" text-anchor="start">y</text>
+          </svg>`, "הגרף של <span class='expr' dir='ltr'>f(x) = 2x + 3</span>: חיתוך עם ציר y ב־<span class='expr' dir='ltr'>b = 3</span>, ושיפוע <span class='expr' dir='ltr'>m = 2</span> — עלייה של 2 על כל צעד של 1.", "גרף ישר של הפונקציה 2x+3 עם משולש שיפוע וחיתוך với ציר y ב-3"),
         _s("מחשבים שיפוע",
           "<p>בהינתן שתי נקודות, השיפוע הוא הפרש ה־y חלקי הפרש ה־x: <span class='expr' dir='ltr'>m = (y₂−y₁)/(x₂−x₁)</span>. שיפוע חיובי — עולה; שלילי — יורד.</p>",
           "בין (1,3) ל־(4,9): <span class='expr' dir='ltr'>m = (9−3)/(4−1) = 2</span>.")
@@ -210,7 +227,20 @@ CURRICULUM.push({
       sections: [
         _s("המשפט",
           "<p>בכל משולש ישר־זווית, ריבוע היתר שווה לסכום ריבועי הניצבים: <span class='expr' dir='ltr'>a² + b² = c²</span>. היתר הוא הצלע שמול הזווית הישרה, ותמיד הארוך ביותר.</p>",
-          "ניצבים 3 ו־4: <span class='expr' dir='ltr'>c² = 9 + 16 = 25</span> → c = 5."),
+          "ניצבים 3 ו־4: <span class='expr' dir='ltr'>c² = 9 + 16 = 25</span> → c = 5.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape-warm" points="180,320 180,200 60,200 60,320"/>
+            <polygon class="geo-shape-warm" points="180,320 340,320 340,480 180,480"/>
+            <polygon class="geo-shape-2" points="180,200 340,320 460,160 300,40"/>
+            <polygon class="geo-shape" points="180,320 340,320 180,200"/>
+            <path class="geo-right" d="M 180 320 L 198 320 L 198 302 L 180 302"/>
+            <text class="geo-label-lg" x="120" y="266" text-anchor="middle">9</text>
+            <text class="geo-label-lg" x="260" y="406" text-anchor="middle">16</text>
+            <text class="geo-label-lg" x="320" y="186" text-anchor="middle">25</text>
+            <text class="geo-label-lg" x="198" y="272" text-anchor="start">3</text>
+            <text class="geo-label-lg" x="260" y="348" text-anchor="middle">4</text>
+            <text class="geo-label-lg" x="243" y="276" text-anchor="end">5</text>
+          </svg>`, "ריבועים על הצלעות: <span class='expr' dir='ltr'>3² + 4² = 9 + 16 = 25 = 5²</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4 ויתר 5, ועל כל צלע ריבוע בשטח המתאים")
         _s("שלשות פיתגוראיות",
           "<p>שלשות שלמות שמוכרות כגון 3-4-5, 5-12-13, 8-15-17 מאפשרות לזהות מיד את הצלע החסרה, גם בכפולות שלהן.</p>",
           "6-8-10 היא הכפולה של 3-4-5.")
@@ -247,7 +277,20 @@ CURRICULUM.push({
       sections: [
         _s("מתי משולשים דומים?",
           "<p>משולשים דומים אם הזוויות שלהם שוות בהתאמה, ואז גם הצלעות פרופורציוניות. יחס הדמיון הוא המספר שבו כופלים צלע במשולש האחד כדי לקבל את המתאימה בשני.</p>",
-          "אם יחס הדמיון 1:3, כל צלע בגדול פי 3 מהקטן."),
+          "אם יחס הדמיון 1:3, כל צלע בגדול פי 3 מהקטן.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape" points="30,190 162,190 79.5,117.2"/>
+            <polygon class="geo-shape-2" points="250,190 514,190 349,44.5"/>
+            <line class="geo-dim" x1="180" y1="100" x2="228" y2="100"/>
+            <path class="geo-arrow-brand" d="M 234 100 L 222 95 L 222 105 Z"/>
+            <text class="geo-label-brand" x="207" y="88" text-anchor="middle">×2</text>
+            <text class="geo-label" x="96" y="213" text-anchor="middle">6</text>
+            <text class="geo-label" x="40" y="148" text-anchor="middle">4</text>
+            <text class="geo-label" x="139" y="150" text-anchor="middle">5</text>
+            <text class="geo-label-2" x="382" y="213" text-anchor="middle">12</text>
+            <text class="geo-label-2" x="275" y="110" text-anchor="middle">8</text>
+            <text class="geo-label-2" x="456" y="110" text-anchor="middle">10</text>
+          </svg>`, "יחס דמיון <span class='expr' dir='ltr'>1:2</span>: הצלעות 4, 5, 6 במשולש הקטן הופכות ל־8, 10, 12 בגדול, והזוויות זהות.", "שני משולשים דומים עם יחס צלעות 1:2 ומידות 4-5-6 ו-8-10-12")
         _s("צלעות מתאימות",
           "<p>צלעות \"מתאימות\" הן צלעות שמול זוויות שוות. מזווגים אותן, כותבים פרופורציה, ופותרים בכפל בהצלבה.</p>",
           "יחס = גדול ÷ קטן — שומרים על אותו סדר בשני היחסים.")

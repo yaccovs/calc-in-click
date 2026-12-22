@@ -209,7 +209,25 @@ CURRICULUM.push({
           "<span class='expr' dir='ltr'>2.5 = 2 + 5/10</span>"),
         _s("שטח משולש וזוויות",
           "<p>שטח משולש הוא חצי ממכפלת הבסיס בגובה: <span class='expr' dir='ltr'>S = (b × h) / 2</span>. סכום הזוויות בכל משולש הוא <span class='expr' dir='ltr'>180°</span> — ואם ידועות שתי זוויות, השלישית היא ההפרש.</p>",
-          "משולש עם זוויות 60° ו־70°: השלישית 50°.")
+          "משולש עם זוויות 60° ו־70°: השלישית 50°.",
+          [
+            _fig(`<svg class="geo-svg" viewBox="0 0 360 235" xmlns="http://www.w3.org/2000/svg">
+              <polygon class="geo-shape" points="60,195 320,195 150,39"/>
+              <line class="geo-aux" x1="150" y1="39" x2="150" y2="195"/>
+              <path class="geo-right" d="M 150 195 L 164 195 L 164 181 L 150 181"/>
+              <text class="geo-label-lg" x="190" y="220" text-anchor="middle">10</text>
+              <text class="geo-label-lg" x="161" y="122" text-anchor="start">6</text>
+            </svg>`, "משולש שבסיסו 10 ס״מ וגובהו 6 ס״מ: <span class='expr' dir='ltr'>S = (10 × 6) / 2 = 30</span> סמ״ר.", "משולש עם בסיס 10 וגובה 6 המסומן בקו מקווקו"),
+            _fig(`<svg class="geo-svg" viewBox="0 0 310 230" xmlns="http://www.w3.org/2000/svg">
+              <polygon class="geo-shape-2" points="60,195 220,195 158.1,25"/>
+              <path class="geo-angle" d="M 86 195 A 26 26 0 0 0 73 172.5"/>
+              <path class="geo-angle" d="M 194 195 A 26 26 0 0 1 211.1 170.6"/>
+              <path class="geo-angle-2" d="M 146.1 45.8 A 24 24 0 0 0 166.3 47.6"/>
+              <text class="geo-label-warm" x="104" y="184" text-anchor="middle">60°</text>
+              <text class="geo-label-warm" x="198" y="185" text-anchor="middle">70°</text>
+              <text class="geo-label-2" x="158" y="77" text-anchor="middle">50°</text>
+            </svg>`, "בכל משולש סכום הזוויות הוא <span class='expr' dir='ltr'>60° + 70° + 50° = 180°</span>.", "משולש עם זוויות 60, 70 ו-50 מעלות")
+          ])
       ],
       examples: [
         _ex("במספר <span class='expr' dir='ltr'>6.25</span>, מהו ערך הספרה 5?",

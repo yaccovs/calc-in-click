@@ -807,6 +807,26 @@
     setTitle(m.label);
   }
 
+  function figureHTML(fig) {
+    if (!fig) return "";
+    if (Array.isArray(fig)) {
+      const items = fig.map(function (item) { return figureHTML(item); }).filter(Boolean);
+      return items.length ? '<div class="lesson-figures">' + items.join("") + "</div>" : "";
+    }
+    const isStr = typeof fig === "string";
+    const svg = isStr ? fig : String(fig.svg || "");
+    if (!svg) return "";
+    const caption = isStr ? "" : (fig.caption || "");
+    const alt = isStr ? "איור גאומטרי" : (fig.alt || caption || "איור גאומטרי");
+    let outSvg = svg;
+    if (/^<svg\b/i.test(outSvg) && !/\brole\s*=/.test(outSvg)) {
+      outSvg = outSvg.replace("<svg", '<svg role="img" aria-label="' + esc(alt) + '"');
+    }
+    return '<figure class="lesson-figure">' + outSvg
+      + (caption ? '<figcaption>' + fmtMathHTML(caption) + "</figcaption>" : "")
+      + "</figure>";
+  }
+
   function renderTopic(t) {
     markVisited(t.id);
     syncAchievements();
@@ -818,6 +838,7 @@
 
     const sectionsHTML = (t.sections || []).map(function (s) {
       return '<section class="lesson-block"><h3>' + fmtMathHTML(s.title) + '</h3><div class="lesson-body">' + fmtMathHTML(s.body) + "</div>"
+        + figureHTML(s.figure)
         + (s.example ? '<div class="lesson-example"><span class="ex-flag">דוגמה</span>' + fmtMathHTML(s.example) + "</div>" : "") + "</section>";
     }).join("");
 

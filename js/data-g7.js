@@ -169,10 +169,29 @@ CURRICULUM.push({
       sections: [
         _s("סוגי זוויות וקשרים",
           "<p>זוויות משלימות מסתכמות ל־<span class='expr' dir='ltr'>90°</span>, זוויות צמודות על קו ישר — ל־<span class='expr' dir='ltr'>180°</span>. זוויות קודקודיות (שמול זו לזו) שוות.</p>",
-          "אם זווית אחת 35°, המשלימה שלה 55°."),
+          "אם זווית אחת 35°, המשלימה שלה 55°.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="160" y1="180" x2="300" y2="180"/>
+            <line class="geo-axis" x1="160" y1="180" x2="160" y2="30"/>
+            <line class="geo-line" x1="160" y1="180" x2="278.8" y2="96.8"/>
+            <path class="geo-right" d="M 160 180 L 176 180 L 176 164 L 160 164"/>
+            <path class="geo-angle" d="M 230 180 A 70 70 0 0 0 217.3 139.9"/>
+            <path class="geo-angle-2" d="M 241.9 122.6 A 100 100 0 0 0 160 80"/>
+            <text class="geo-label-warm" x="205" y="160" text-anchor="middle">35°</text>
+            <text class="geo-label-2" x="183" y="110" text-anchor="middle">55°</text>
+          </svg>`, "שתי זוויות משלימות מסתכמות ל־<span class='expr' dir='ltr'>90°</span>: <span class='expr' dir='ltr'>35° + 55° = 90°</span>.", "זווית ישרה המחולקת לשתי זוויות משלימות של 35 ו-55 מעלות"),
         _s("משולשים ומרובעים",
           "<p>סכום זוויות במשולש תמיד <span class='expr' dir='ltr'>180°</span>. שטח משולש הוא חצי ממכפלת בסיס בגובה; שטח מלבן הוא מכפלת הצלעות.</p>",
-          "משולש עם 90° ו־45°: השלישית 45° — משולש ישר־זווית שווה־שוקיים.")
+          "משולש עם 90° ו־45°: השלישית 45° — משולש ישר־זווית שווה־שוקיים.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape" points="100,195 240,195 170,44.9"/>
+            <path class="geo-angle" d="M 128 195 A 28 28 0 0 0 111.8 169.6"/>
+            <path class="geo-angle" d="M 212 195 A 28 28 0 0 1 228.2 169.6"/>
+            <path class="geo-angle-2" d="M 157.3 72.1 A 30 30 0 0 0 182.7 72.1"/>
+            <text class="geo-label-warm" x="132" y="180" text-anchor="middle">65°</text>
+            <text class="geo-label-warm" x="208" y="180" text-anchor="middle">65°</text>
+            <text class="geo-label-2" x="170" y="98" text-anchor="middle">50°</text>
+          </svg>`, "במשולש הזה הזוויות הן <span class='expr' dir='ltr'>50°</span>, <span class='expr' dir='ltr'>65°</span> ו־<span class='expr' dir='ltr'>65°</span>: <span class='expr' dir='ltr'>50° + 65° + 65° = 180°</span>.", "משולש שווה-שוקיים עם זוויות 50, 65 ו-65 מעלות"))
       ],
       examples: [
         _ex("מהי הזווית המשלימה ל־28°?",

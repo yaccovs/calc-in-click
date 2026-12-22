@@ -207,7 +207,14 @@ CURRICULUM.push({
       sections: [
         _s("שטחים",
           "<p>שטח מלבן: <span class='expr' dir='ltr'>a × b</span>; היקף: <span class='expr' dir='ltr'>2(a + b)</span>. שטח משולש: חצי מכפלת הבסיס בגובה, <span class='expr' dir='ltr'>(b × h)/2</span>. ידיעת הנוסחאות חוסכת חישובים מיותרים.</p>",
-          "ריבוע שצלעו 7: שטח 49, היקף 28."),
+          "ריבוע שצלעו 7: שטח 49, היקף 28.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 350 230" xmlns="http://www.w3.org/2000/svg">
+            <polygon class="geo-shape" points="30,190 318,190 105,70"/>
+            <line class="geo-aux" x1="105" y1="70" x2="105" y2="190"/>
+            <path class="geo-right" d="M 105 190 L 119 190 L 119 176 L 105 176"/>
+            <text class="geo-label-lg" x="174" y="216" text-anchor="middle">12</text>
+            <text class="geo-label-lg" x="116" y="130" text-anchor="start">5</text>
+          </svg>`, "משולש שבסיסו 12 וגובהו 5: <span class='expr' dir='ltr'>S = (12 × 5) / 2 = 30</span>.", "משולש עם בסיס 12 וגובה 5 המסומן בקו מקווקו")),
         _s("הסתברות",
           "<p>הסתברות של מאורע = מספר המקרים ה״טובים״ חלקי כלל המקרים האפשריים. הערך תמיד בין 0 ל־1 (או בין 0% ל־100%). אפשר לתאר אותה בשבר, בעשרוני או באחוז.</p>",
           "בקובייה, הסתברות ל־6 היא 1/6; לזוגי היא 3/6 = 1/2.")
