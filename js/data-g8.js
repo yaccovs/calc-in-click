@@ -152,7 +152,7 @@ CURRICULUM.push({
             <text class="geo-label-muted" x="188" y="118" text-anchor="start">2</text>
             <text class="geo-label-muted" x="294" y="242" text-anchor="middle">x</text>
             <text class="geo-label-muted" x="164" y="26" text-anchor="start">y</text>
-          </svg>`, "הגרף של <span class='expr' dir='ltr'>f(x) = 2x + 3</span>: חיתוך עם ציר y ב־<span class='expr' dir='ltr'>b = 3</span>, ושיפוע <span class='expr' dir='ltr'>m = 2</span> — עלייה של 2 על כל צעד של 1.", "גרף ישר של הפונקציה 2x+3 עם משולש שיפוע וחיתוך với ציר y ב-3"),
+          </svg>`, "הגרף של <span class='expr' dir='ltr'>f(x) = 2x + 3</span>: חיתוך עם ציר y ב־<span class='expr' dir='ltr'>b = 3</span>, ושיפוע <span class='expr' dir='ltr'>m = 2</span> — עלייה של 2 על כל צעד של 1.", "גרף ישר של הפונקציה 2x+3 עם משולש שיפוע וחיתוך עם ציר y ב-3")),
         _s("מחשבים שיפוע",
           "<p>בהינתן שתי נקודות, השיפוע הוא הפרש ה־y חלקי הפרש ה־x: <span class='expr' dir='ltr'>m = (y₂−y₁)/(x₂−x₁)</span>. שיפוע חיובי — עולה; שלילי — יורד.</p>",
           "בין (1,3) ל־(4,9): <span class='expr' dir='ltr'>m = (9−3)/(4−1) = 2</span>.")
@@ -240,7 +240,7 @@ CURRICULUM.push({
             <text class="geo-label-lg" x="198" y="272" text-anchor="start">3</text>
             <text class="geo-label-lg" x="260" y="348" text-anchor="middle">4</text>
             <text class="geo-label-lg" x="243" y="276" text-anchor="end">5</text>
-          </svg>`, "ריבועים על הצלעות: <span class='expr' dir='ltr'>3² + 4² = 9 + 16 = 25 = 5²</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4 ויתר 5, ועל כל צלע ריבוע בשטח המתאים")
+          </svg>`, "ריבועים על הצלעות: <span class='expr' dir='ltr'>3² + 4² = 9 + 16 = 25 = 5²</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4 ויתר 5, ועל כל צלע ריבוע בשטח המתאים")),
         _s("שלשות פיתגוראיות",
           "<p>שלשות שלמות שמוכרות כגון 3-4-5, 5-12-13, 8-15-17 מאפשרות לזהות מיד את הצלע החסרה, גם בכפולות שלהן.</p>",
           "6-8-10 היא הכפולה של 3-4-5.")
@@ -290,7 +290,7 @@ CURRICULUM.push({
             <text class="geo-label-2" x="382" y="213" text-anchor="middle">12</text>
             <text class="geo-label-2" x="275" y="110" text-anchor="middle">8</text>
             <text class="geo-label-2" x="456" y="110" text-anchor="middle">10</text>
-          </svg>`, "יחס דמיון <span class='expr' dir='ltr'>1:2</span>: הצלעות 4, 5, 6 במשולש הקטן הופכות ל־8, 10, 12 בגדול, והזוויות זהות.", "שני משולשים דומים עם יחס צלעות 1:2 ומידות 4-5-6 ו-8-10-12")
+          </svg>`, "יחס דמיון <span class='expr' dir='ltr'>1:2</span>: הצלעות 4, 5, 6 במשולש הקטן הופכות ל־8, 10, 12 בגדול, והזוויות זהות.", "שני משולשים דומים עם יחס צלעות 1:2 ומידות 4-5-6 ו-8-10-12")),
         _s("צלעות מתאימות",
           "<p>צלעות \"מתאימות\" הן צלעות שמול זוויות שוות. מזווגים אותן, כותבים פרופורציה, ופותרים בכפל בהצלבה.</p>",
           "יחס = גדול ÷ קטן — שומרים על אותו סדר בשני היחסים.")

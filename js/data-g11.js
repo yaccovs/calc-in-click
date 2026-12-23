@@ -134,10 +134,41 @@ CURRICULUM.push({
       sections: [
         _s("וקטור ואורכו",
           "<p>וקטור <span class='expr' dir='ltr'>u = (x, y)</span> מתאר תזוזה — יש לו גודל וכיוון. אורכו (נורמה): <span class='expr' dir='ltr'>|u| = √(x²+y²)</span>. וקטורים שווים אם יש להם אותו גודל וכיוון.</p>",
-          "אורך (3,4) הוא 5."),
+          "אורך (3,4) הוא 5.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="40" y1="240" x2="285" y2="240"/>
+            <path class="geo-axis-arrow" d="M 295 240 L 283 235 L 283 245 Z"/>
+            <line class="geo-axis" x1="60" y1="275" x2="60" y2="25"/>
+            <path class="geo-axis-arrow" d="M 60 15 L 55 27 L 65 27 Z"/>
+            <line class="geo-aux" x1="162" y1="104" x2="162" y2="240"/>
+            <line class="geo-aux" x1="162" y1="104" x2="60" y2="104"/>
+            <line class="geo-line" x1="60" y1="240" x2="162" y2="104"/>
+            <path class="geo-arrow-brand" d="M 162 104 L 160 115 L 152 109 Z"/>
+            <circle class="geo-point" cx="60" cy="240" r="3.5"/>
+            <text class="geo-label" x="111" y="260" text-anchor="middle">3</text>
+            <text class="geo-label" x="46" y="178" text-anchor="end">4</text>
+            <text class="geo-label-brand" x="176" y="100" text-anchor="start">u = (3, 4)</text>
+            <text class="geo-label-2" x="98" y="160" text-anchor="end">|u| = 5</text>
+            <text class="geo-label" x="52" y="257" text-anchor="end">O</text>
+          </svg>`, "הווקטור <span class='expr' dir='ltr'>u = (3, 4)</span>: הרכיבים 3 ו־4 והאורך <span class='expr' dir='ltr'>|u| = √(3² + 4²) = 5</span>.", "מישור קואורדינטות עם וקטור (3,4), הרכיבים שלו ואורכו 5")),
         _s("מכפלה סקלרית",
           "<p>מכפלה סקלרית: <span class='expr' dir='ltr'>u·v = x₁x₂ + y₁y₂</span>. אם <span class='expr' dir='ltr'>u·v = 0</span> הווקטורים <b>מאונכים</b>. בין היתר, <span class='expr' dir='ltr'>cos θ = (u·v)/(|u||v|)</span>.</p>",
-          "(1,0)·(0,1) = 0 — מאונכים.")
+          "(1,0)·(0,1) = 0 — מאונכים.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="50" y1="150" x2="315" y2="150"/>
+            <path class="geo-axis-arrow" d="M 325 150 L 313 145 L 313 155 Z"/>
+            <line class="geo-axis" x1="170" y1="270" x2="170" y2="25"/>
+            <path class="geo-axis-arrow" d="M 170 15 L 165 27 L 175 27 Z"/>
+            <line class="geo-line" x1="170" y1="150" x2="240" y2="45"/>
+            <path class="geo-arrow-brand" d="M 240 45 L 238 57 L 230 51 Z"/>
+            <line class="geo-line-2" x1="170" y1="150" x2="275" y2="220"/>
+            <path class="geo-arrow-brand" d="M 275 220 L 263 218 L 269 210 Z"/>
+            <path class="geo-right" d="M 178.3 137.5 L 190.8 145.8 L 182.5 158.3"/>
+            <circle class="geo-point" cx="170" cy="150" r="3.5"/>
+            <text class="geo-label-brand" x="225" y="32" text-anchor="start">u = (2, 3)</text>
+            <text class="geo-label-2" x="200" y="248" text-anchor="start">v = (3, −2)</text>
+            <text class="geo-label" x="160" y="166" text-anchor="end">O</text>
+          </svg>`, "<span class='expr' dir='ltr'>u·v = 2·3 + 3·(−2) = 0</span>, לכן הווקטורים <span class='expr' dir='ltr'>u = (2, 3)</span> ו־<span class='expr' dir='ltr'>v = (3, −2)</span> מאונכים.", "מישור קואורדינטות עם שני וקטורים מאונכים (2,3) ו-(3,-2"))
       ],
       examples: [
         _ex("חשבו את <span class='expr' dir='ltr'>u·v</span> עבור u=(2,3), v=(4,−1).",
@@ -172,10 +203,25 @@ CURRICULUM.push({
       sections: [
         _s("היחידה המדומה",
           "<p>מספר מרוכב הוא מהצורה <span class='expr' dir='ltr'>z = a + bi</span>, כאשר <span class='expr' dir='ltr'>i² = −1</span>. a הוא החלק הממשי ו־b החלק המדומה. במישור, z היא נקודה (a,b).</p>",
-          "<span class='expr' dir='ltr'>3 + 2i</span>"),
-        _s("צמוד ומודולוס",
-          "<p>הצמוד <span class='expr' dir='ltr'>z̄ = a − bi</span> מתקבל מהחלפת סימן החלק המדומה. המודולוס <span class='expr' dir='ltr'>|z| = √(a²+b²)</span> הוא המרחק מראשית הצירים. מכפלת z בצמודו נותנת מספר ממשי: <span class='expr' dir='ltr'>z·z̄ = |z|²</span>.</p>",
-          "|3+4i| = 5.")
+          "<span class='expr' dir='ltr'>3 + 2i</span>",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
+            <line class="geo-axis" x1="35" y1="150" x2="300" y2="150"/>
+            <path class="geo-axis-arrow" d="M 310 150 L 298 145 L 298 155 Z"/>
+            <line class="geo-axis" x1="70" y1="260" x2="70" y2="25"/>
+            <path class="geo-axis-arrow" d="M 70 15 L 65 27 L 75 27 Z"/>
+            <line class="geo-aux" x1="178" y1="78" x2="178" y2="222"/>
+            <line class="geo-line" x1="70" y1="150" x2="178" y2="78"/>
+            <circle class="geo-point" cx="70" cy="150" r="3.5"/>
+            <circle class="geo-point-2" cx="178" cy="78" r="4"/>
+            <circle class="geo-point-warm" cx="178" cy="222" r="4"/>
+            <text class="geo-label-2" x="190" y="72" text-anchor="start">z = 3 + 2i</text>
+            <text class="geo-label-warm" x="190" y="230" text-anchor="start">z̄ = 3 − 2i</text>
+            <text class="geo-label-brand" x="116" y="102" text-anchor="middle">|z| = √13</text>
+            <text class="geo-label-muted" x="106" y="168" text-anchor="middle">1</text>
+            <text class="geo-label-muted" x="58" y="120" text-anchor="end">i</text>
+            <text class="geo-label-muted" x="305" y="168" text-anchor="start">Re</text>
+            <text class="geo-label-muted" x="82" y="28" text-anchor="start">Im</text>
+          </svg>`, "במישור המרוכב <span class='expr' dir='ltr'>z = 3 + 2i</span> היא הנקודה <span class='expr' dir='ltr'>(3, 2)</span>, והצמוד <span class='expr' dir='ltr'>z̄ = 3 − 2i</span> הוא שיקופה מעל ציר הממשיים.", "מישור מרוכב עם הנקודה 3+2i והצמוד שלה 3-2i")),
       ],
       examples: [
         _ex("חשבו <span class='expr' dir='ltr'>(2 + 3i) + (4 − i)</span>.",
@@ -213,7 +259,25 @@ CURRICULUM.push({
           "אם sin x = 3/5, אז cos x = 4/5 (בזווית חדה)."),
         _s("פתרון משוואות טריגונומטריות",
           "<p>פותרים לפי הערך המוכר, ואז מוצאים את כל הזוויות בטווח. למשל <span class='expr' dir='ltr'>sin x = 1/2</span> נותן <span class='expr' dir='ltr'>x = 30°</span> ו־<span class='expr' dir='ltr'>x = 150°</span> ב־0–360°; <span class='expr' dir='ltr'>cos x = 1/2</span> נותן 60° ו־300°; <span class='expr' dir='ltr'>tan x = 1</span> נותן 45° ו־225°.</p>",
-          "לא לשכוח את הפתרון השני בכל מחזור 360°.")
+          "לא לשכוח את הפתרון השני בכל מחזור 360°.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+            <circle class="geo-ring" cx="180" cy="160" r="105"/>
+            <line class="geo-axis" x1="45" y1="160" x2="320" y2="160"/>
+            <path class="geo-axis-arrow" d="M 330 160 L 318 155 L 318 165 Z"/>
+            <line class="geo-axis" x1="180" y1="280" x2="180" y2="30"/>
+            <path class="geo-axis-arrow" d="M 180 20 L 175 32 L 185 32 Z"/>
+            <line class="geo-aux" x1="89.1" y1="107.5" x2="270.9" y2="107.5"/>
+            <line class="geo-line" x1="180" y1="160" x2="270.9" y2="107.5"/>
+            <line class="geo-line" x1="180" y1="160" x2="89.1" y2="107.5"/>
+            <path class="geo-angle" d="M 235 160 A 55 55 0 0 0 227.6 132.5"/>
+            <path class="geo-angle-2" d="M 235 160 A 55 55 0 1 0 132.4 132.5"/>
+            <circle class="geo-point" cx="270.9" cy="107.5" r="4"/>
+            <circle class="geo-point-2" cx="89.1" cy="107.5" r="4"/>
+            <text class="geo-label-warm" x="242" y="148" text-anchor="start">30°</text>
+            <text class="geo-label-2" x="118" y="146" text-anchor="middle">150°</text>
+            <text class="geo-label-muted" x="280" y="100" text-anchor="start">y = 1/2</text>
+            <text class="geo-label" x="168" y="176" text-anchor="end">O</text>
+          </svg>`, "<span class='expr' dir='ltr'>sin x = 1/2</span>: הישר <span class='expr' dir='ltr'>y = 1/2</span> חותך את מעגל היחידה בשתי נקודות — הפתרונות <span class='expr' dir='ltr'>30°</span> ו־<span class='expr' dir='ltr'>150°</span>.", "מעגל היחידה עם הישר y=1/2 והזוויות 30 ו-150 מעלות"))
       ],
       examples: [
         _ex("אם <span class='expr' dir='ltr'>sin x = 5/13</span> (x חדה), מהו <span class='expr' dir='ltr'>cos x</span>?",

@@ -80,7 +80,7 @@ CURRICULUM.push({
             <text class="geo-label-muted" x="222" y="249" text-anchor="start">(2, −4)</text>
             <text class="geo-label-muted" x="318" y="126" text-anchor="middle">x</text>
             <text class="geo-label-muted" x="164" y="25" text-anchor="start">y</text>
-          </svg>`, "הגרף של <span class='expr' dir='ltr'>y = x² − 4x</span>: קודקוד <span class='expr' dir='ltr'>(2, −4)</span>, חיתוכים עם ציר x ב־0 וב־4, וציר סימטריה <span class='expr' dir='ltr'>x = 2</span>.", "גרף פרבולה y=x²-4x עם קודקוד, חיתוכי צירים וציר סימטריה")
+          </svg>`, "הגרף של <span class='expr' dir='ltr'>y = x² − 4x</span>: קודקוד <span class='expr' dir='ltr'>(2, −4)</span>, חיתוכים עם ציר x ב־0 וב־4, וציר סימטריה <span class='expr' dir='ltr'>x = 2</span>.", "גרף פרבולה y=x²-4x עם קודקוד, חיתוכי צירים וציר סימטריה"))
       ],
       examples: [
         _ex("מהי קואורדינטת ה־x של קודקוד <span class='expr' dir='ltr'>y = x² − 6x</span>?",
@@ -164,7 +164,7 @@ CURRICULUM.push({
             <text class="geo-label" x="166" y="128" text-anchor="end">O</text>
             <text class="geo-label-2" x="180" y="160" text-anchor="middle">d = 2r</text>
             <text class="geo-label-brand" x="222" y="94" text-anchor="start">r</text>
-          </svg>`, "במעגל: הקוטר עובר במרכז ואורכו <span class='expr' dir='ltr'>d = 2r</span>; ההיקף <span class='expr' dir='ltr'>C = 2πr</span> והשטח <span class='expr' dir='ltr'>S = πr²</span>.", "מעגל עם مركز, קוטר אופקי ורדיוס אלכסוני"),
+          </svg>`, "במעגל: הקוטר עובר במרכז ואורכו <span class='expr' dir='ltr'>d = 2r</span>; ההיקף <span class='expr' dir='ltr'>C = 2πr</span> והשטח <span class='expr' dir='ltr'>S = πr²</span>.", "מעגל עם מרכז, קוטר אופקי ורדיוס אלכסוני")),
         _s("זוויות במעגל",
           "<p>מעגל שלם הוא <span class='expr' dir='ltr'>360°</span>. זווית מרכזית נמדדת ביחס לקשת שעליה היא נשענת, ואורך הקשת פרופורציוני לזווית.</p>",
           "קשת של 90° היא רבע מההיקף.",
@@ -174,7 +174,7 @@ CURRICULUM.push({
             <path class="geo-right" d="M 180 140 L 198 140 L 198 122 L 180 122"/>
             <text class="geo-label-warm" x="216" y="110" text-anchor="start">90°</text>
             <text class="geo-label" x="170" y="154" text-anchor="end">O</text>
-          </svg>`, "זווית מרכזית של <span class='expr' dir='ltr'>90°</span> חותכת קשת שהיא רבע מהמעגל.", "מעגל עם גזרה בת 90 מעלות")
+          </svg>`, "זווית מרכזית של <span class='expr' dir='ltr'>90°</span> חותכת קשת שהיא רבע מהמעגל.", "מעגל עם גזרה בת 90 מעלות"))
       ],
       examples: [
         _ex("מהו היקף מעגל שרדיוסו 7?",
@@ -218,7 +218,7 @@ CURRICULUM.push({
             <text class="geo-label" x="84" y="146" text-anchor="middle">3</text>
             <text class="geo-label" x="180" y="222" text-anchor="middle">4</text>
             <text class="geo-label" x="165" y="148" text-anchor="middle">5</text>
-          </svg>`, "במשולש ישר־זווית עם ניצבים 3 ו־4 ויתר 5, ביחס לזווית θ: <span class='expr' dir='ltr'>sin θ = 3/5</span>, <span class='expr' dir='ltr'>cos θ = 4/5</span>, <span class='expr' dir='ltr'>tan θ = 3/4</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4, יתר 5 וזווית θ מסומנת"),
+          </svg>`, "במשולש ישר־זווית עם ניצבים 3 ו־4 ויתר 5, ביחס לזווית θ: <span class='expr' dir='ltr'>sin θ = 3/5</span>, <span class='expr' dir='ltr'>cos θ = 4/5</span>, <span class='expr' dir='ltr'>tan θ = 3/4</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4, יתר 5 וזווית θ מסומנת")),
         _s("זוויות מיוחדות",
           "<p>יש ערכים שכדאי לדעת בעל פה: <span class='expr' dir='ltr'>sin 30° = 1/2</span>, <span class='expr' dir='ltr'>sin 45° = √2/2</span>, <span class='expr' dir='ltr'>sin 60° = √3/2</span>, ו־<span class='expr' dir='ltr'>tan 45° = 1</span>.</p>",
           "cos 30° = √3/2; cos 60° = 1/2.")

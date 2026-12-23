@@ -97,10 +97,46 @@ CURRICULUM.push({
       sections: [
         _s("קואורדינטות על המעגל",
           "<p>במעגל יחידה שרדיוסו 1 ומרכזו בראשית, נקודה בזווית θ נמצאת ב־<span class='expr' dir='ltr'>(cos θ, sin θ)</span>. לכן cos הוא ה־x ו־sin הוא ה־y, ותמיד <span class='expr' dir='ltr'>−1 ≤ sin, cos ≤ 1</span>.</p>",
-          "ב־90°: (0,1) → sin=1, cos=0."),
+          "ב־90°: (0,1) → sin=1, cos=0.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 280" xmlns="http://www.w3.org/2000/svg">
+            <circle class="geo-ring" cx="170" cy="150" r="100"/>
+            <line class="geo-axis" x1="50" y1="150" x2="305" y2="150"/>
+            <path class="geo-axis-arrow" d="M 315 150 L 303 145 L 303 155 Z"/>
+            <line class="geo-axis" x1="170" y1="265" x2="170" y2="30"/>
+            <path class="geo-axis-arrow" d="M 170 20 L 165 32 L 175 32 Z"/>
+            <line class="geo-aux" x1="220" y1="63.4" x2="220" y2="150"/>
+            <line class="geo-aux" x1="220" y1="63.4" x2="170" y2="63.4"/>
+            <line class="geo-line" x1="170" y1="150" x2="220" y2="63.4"/>
+            <path class="geo-angle" d="M 206 150 A 36 36 0 0 0 188 118.8"/>
+            <circle class="geo-point" cx="170" cy="150" r="4"/>
+            <circle class="geo-point-2" cx="220" cy="63.4" r="4"/>
+            <text class="geo-label-brand" x="196" y="136" text-anchor="start" font-style="italic">θ</text>
+            <text class="geo-label" x="195" y="168" text-anchor="middle">cos θ</text>
+            <text class="geo-label" x="208" y="110" text-anchor="end">sin θ</text>
+            <text class="geo-label-2" x="228" y="55" text-anchor="start">P(cos θ, sin θ)</text>
+            <text class="geo-label-muted" x="270" y="168" text-anchor="middle">1</text>
+            <text class="geo-label-muted" x="184" y="54" text-anchor="start">1</text>
+            <text class="geo-label" x="158" y="166" text-anchor="end">O</text>
+          </svg>`, "במעגל היחידה הנקודה היא <span class='expr' dir='ltr'>(cos θ, sin θ)</span>. כאן <span class='expr' dir='ltr'>θ = 60°</span>, <span class='expr' dir='ltr'>cos θ = 1/2</span>, <span class='expr' dir='ltr'>sin θ = √3/2</span>.", "מעגל היחידה עם נקודה בזווית 60 מעלות והשלכות cos ו-sin על הצירים")),
         _s("סימנים ורדיאנים",
           "<p>סימן ה־sin וה־cos תלוי ברביע: ברביע הראשון שניהם חיוביים, בשני sin חיובי, בשלישי שניהם שליליים, ברביעי cos חיובי. זווית ברדיאנים: <span class='expr' dir='ltr'>π rad = 180°</span>.</p>",
-          "150° ברביע השני: sin=1/2, cos=−√3/2.")
+          "150° ברביע השני: sin=1/2, cos=−√3/2.",
+          _fig(`<svg class="geo-svg" viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg">
+            <circle class="geo-ring" cx="170" cy="150" r="100"/>
+            <line class="geo-axis" x1="50" y1="150" x2="305" y2="150"/>
+            <path class="geo-axis-arrow" d="M 315 150 L 303 145 L 303 155 Z"/>
+            <line class="geo-axis" x1="170" y1="265" x2="170" y2="25"/>
+            <path class="geo-axis-arrow" d="M 170 15 L 165 27 L 175 27 Z"/>
+            <line class="geo-aux" x1="83.4" y1="100" x2="83.4" y2="150"/>
+            <line class="geo-aux" x1="83.4" y1="100" x2="170" y2="100"/>
+            <line class="geo-line" x1="170" y1="150" x2="83.4" y2="100"/>
+            <path class="geo-angle" d="M 230 150 A 60 60 0 1 0 118 120"/>
+            <circle class="geo-point" cx="170" cy="150" r="4"/>
+            <circle class="geo-point-2" cx="83.4" cy="100" r="4"/>
+            <text class="geo-label-warm" x="146" y="122" text-anchor="middle">150°</text>
+            <text class="geo-label-2" x="58" y="80" text-anchor="start">(−√3/2, 1/2)</text>
+            <text class="geo-label" x="158" y="166" text-anchor="end">O</text>
+          </svg>`, "<span class='expr' dir='ltr'>150° = 5π/6</span> נמצאת ברביע השני: <span class='expr' dir='ltr'>cos</span> שלילי, <span class='expr' dir='ltr'>sin</span> חיובי, והנקודה היא <span class='expr' dir='ltr'>(−√3/2, 1/2)</span>.", "מעגל היחידה עם זווית 150 מעלות בנקודה השלישית ברביע השני"))
       ],
       examples: [
         _ex("מהו <span class='expr' dir='ltr'>sin 90°</span>?",
@@ -135,7 +171,28 @@ CURRICULUM.push({
       sections: [
         _s("מרחק ונקודת אמצע",
           "<p>המרחק בין שתי נקודות הוא <span class='expr' dir='ltr'>d = √((x₂−x₁)² + (y₂−y₁)²)</span>. נקודת האמצע היא ממוצע הקואורדינטות: <span class='expr' dir='ltr'>((x₁+x₂)/2, (y₁+y₂)/2)</span>.</p>",
-          "מ־(1,2) ל־(4,6): מרחק 5, אמצע (2.5,4)."),
+          "מ־(1,2) ל־(4,6): מרחק 5, אמצע (2.5,4).",
+          _fig(`<svg class="geo-svg" viewBox="0 0 320 310" xmlns="http://www.w3.org/2000/svg">
+            <path class="geo-grid" d="M 86 18 L 86 270 M 122 18 L 122 270 M 158 18 L 158 270 M 194 18 L 194 270 M 230 18 L 230 270 M 50 234 L 230 234 M 50 198 L 230 198 M 50 162 L 230 162 M 50 126 L 230 126 M 50 90 L 230 90 M 50 54 L 230 54 M 50 18 L 230 18"/>
+            <line class="geo-axis" x1="40" y1="270" x2="282" y2="270"/>
+            <path class="geo-axis-arrow" d="M 292 270 L 280 265 L 280 275 Z"/>
+            <line class="geo-axis" x1="50" y1="285" x2="50" y2="12"/>
+            <path class="geo-axis-arrow" d="M 50 4 L 45 16 L 55 16 Z"/>
+            <line class="geo-aux" x1="86" y1="198" x2="194" y2="198"/>
+            <line class="geo-aux" x1="194" y1="198" x2="194" y2="54"/>
+            <line class="geo-line-2" x1="86" y1="198" x2="194" y2="54"/>
+            <circle class="geo-point" cx="86" cy="198" r="4"/>
+            <circle class="geo-point" cx="194" cy="54" r="4"/>
+            <circle class="geo-point-2" cx="140" cy="126" r="4.5"/>
+            <text class="geo-label" x="72" y="218" text-anchor="start">A(1, 2)</text>
+            <text class="geo-label" x="204" y="46" text-anchor="start">B(4, 6)</text>
+            <text class="geo-label-2" x="150" y="116" text-anchor="start">M(2.5, 4)</text>
+            <text class="geo-label-muted" x="140" y="216" text-anchor="middle">Δx = 3</text>
+            <text class="geo-label-muted" x="206" y="146" text-anchor="start">Δy = 4</text>
+            <text class="geo-label-2" x="166" y="154" text-anchor="middle">d = 5</text>
+            <text class="geo-label-muted" x="298" y="287" text-anchor="middle">x</text>
+            <text class="geo-label-muted" x="64" y="18" text-anchor="start">y</text>
+          </svg>`, "מ־<span class='expr' dir='ltr'>A(1, 2)</span> ל־<span class='expr' dir='ltr'>B(4, 6)</span>: <span class='expr' dir='ltr'>Δx = 3</span>, <span class='expr' dir='ltr'>Δy = 4</span>, מרחק <span class='expr' dir='ltr'>d = 5</span>, ונקודת אמצע <span class='expr' dir='ltr'>M(2.5, 4)</span>.", "מישור קואורדינטות עם נקודות A(1,2) ו-B(4,6), משולש הפרשים, מרחק 5 ונקודת אמצע")),
         _s("ישרים במישור",
           "<p>שיפוע ישר הוא <span class='expr' dir='ltr'>m = (y₂−y₁)/(x₂−x₁)</span>. ישרים מקבילים — שיפועים שווים; מאונכים — מכפלת השיפועים <span class='expr' dir='ltr'>−1</span>.</p>",
           "y = 2x+1 ו־y = 2x−3 מקבילים.")

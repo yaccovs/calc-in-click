@@ -220,7 +220,6 @@ CURRICULUM.push({
             <path class="geo-arrow" d="M 70 207 L 82 202 L 82 212 Z"/>
             <path class="geo-arrow" d="M 290 207 L 278 202 L 278 212 Z"/>
             <text class="geo-label-lg" x="180" y="232" text-anchor="middle">5</text>
-            <line class="geo-dim" x1="32" y1="35" x2="33" y2="35"/>
             <line class="geo-dim" x1="42" y1="35" x2="58" y2="35"/>
             <line class="geo-dim" x1="42" y1="167" x2="58" y2="167"/>
             <line class="geo-dim" x1="42" y1="40" x2="42" y2="162"/>
