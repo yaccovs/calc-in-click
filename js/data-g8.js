@@ -238,7 +238,7 @@ CURRICULUM.push({
             <text class="geo-label-lg" x="260" y="406" text-anchor="middle">16</text>
             <text class="geo-label-lg" x="320" y="186" text-anchor="middle">25</text>
             <text class="geo-label-lg" x="198" y="272" text-anchor="start">3</text>
-            <text class="geo-label-lg" x="260" y="348" text-anchor="middle">4</text>
+            <text class="geo-label-lg" x="260" y="304" text-anchor="middle">4</text>
             <text class="geo-label-lg" x="243" y="276" text-anchor="end">5</text>
           </svg>`, "ריבועים על הצלעות: <span class='expr' dir='ltr'>3² + 4² = 9 + 16 = 25 = 5²</span>.", "משולש ישר-זווית עם ניצבים 3 ו-4 ויתר 5, ועל כל צלע ריבוע בשטח המתאים")),
         _s("שלשות פיתגוראיות",

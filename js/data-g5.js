@@ -232,7 +232,7 @@ CURRICULUM.push({
             <line class="geo-dim" x1="268" y1="93" x2="326" y2="46"/>
             <line class="geo-tick" x1="262.5" y1="91.9" x2="267.5" y2="98.1"/>
             <line class="geo-tick" x1="326.5" y1="41.9" x2="331.5" y2="48.1"/>
-            <text class="geo-label-lg" x="303" y="64" text-anchor="middle">4</text>
+            <text class="geo-label-lg" x="303" y="54" text-anchor="middle">4</text>
           </svg>`, "תיבה שאורכה 5, רוחבה 4 וגובהה 3 ס״מ: <span class='expr' dir='ltr'>V = 5 × 4 × 3 = 60</span> סמ״ק.", "תיבה תלת-ממדית עם מידות 5, 4 ו-3")),
         _s("מדדי מרכז ופיזור",
           "<p><b>ממוצע</b> = סכום הערכים חלקי מספרם. <b>חציון</b> = הערך האמצעי לאחר מיון. <b>טווח</b> = הגדול פחות הקטן. הממוצע מראה \"מרכז\", הטווח מראה כמה הנתונים מפוזרים.</p>",

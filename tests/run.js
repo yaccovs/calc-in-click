@@ -49,6 +49,18 @@ let totalFormulas = 0;
 let totalSections = 0;
 let totalExamples = 0;
 let totalGens = 0;
+let totalFigures = 0;
+
+function checkFigure(fig, tag) {
+  totalFigures++;
+  ok(fig && typeof fig === "object", tag + "איור לא תקין");
+  if (!fig || typeof fig !== "object") return;
+  ok(typeof fig.svg === "string" && /^<svg\b/.test(fig.svg) && /<\/svg>\s*$/.test(fig.svg), tag + "איור חסר תגי SVG תקינים");
+  ok(/viewBox="0 0 [0-9]+ [0-9]+"/.test(String(fig.svg)), tag + "לאיור חסר viewBox");
+  ok(!/undefined|NaN/.test(String(fig.svg)), tag + "איור מכיל undefined או NaN");
+  ok(typeof fig.caption === "string" && fig.caption.length > 3, tag + "לאיור חסרה כיתוב");
+  ok(typeof fig.alt === "string" && fig.alt.length > 5, tag + "לאיור חסר תיאור נגישות");
+}
 
 api.CURRICULUM.forEach(function (group) {
   ok(api.GRADE_META_MAP[group.grade], "קבוצת תוכן עם כיתה לא מוכרת: " + group.grade);
@@ -73,6 +85,10 @@ api.CURRICULUM.forEach(function (group) {
       totalSections++;
       ok(s && typeof s.title === "string" && typeof s.body === "string" && s.body.length > 5, tag + "section " + i + " לא תקינה");
       ok(!/undefined/.test(String(s.body)), tag + "section " + i + " מכילה undefined");
+      if (s && s.figure) {
+        const figs = Array.isArray(s.figure) ? s.figure : [s.figure];
+        figs.forEach(function (fig, j) { checkFigure(fig, tag + "section " + i + " figure " + j + " "); });
+      }
     });
     (t.examples || []).forEach(function (ex, i) {
       totalExamples++;
@@ -230,7 +246,7 @@ ok(mh("?/8").indexOf(">?<") !== -1 && mh("?/8").indexOf(">8<") !== -1, "שבר �
 /* ---------- סיכום ---------- */
 console.log("");
 console.log("נושאים: " + totalTopics + " · מחוללים: " + genNames.length + " · דגימות שאלות: " + sampleCount);
-console.log("סעיפי שיעור: " + totalSections + " · דוגמאות: " + totalExamples + " · נוסחאות: " + totalFormulas + " · שימושי מחוללים: " + totalGens);
+console.log("סעיפי שיעור: " + totalSections + " · דוגמאות: " + totalExamples + " · נוסחאות: " + totalFormulas + " · שימושי מחוללים: " + totalGens + " · איורים: " + totalFigures);
 console.log("בדיקות: " + checks + " · כשלים: " + failures);
 if (failures) {
   console.error("\nיש לתקן את הכשלים שלמעלה.");

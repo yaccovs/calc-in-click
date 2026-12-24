@@ -136,7 +136,7 @@ CURRICULUM.push({
             <text class="geo-label-warm" x="146" y="122" text-anchor="middle">150°</text>
             <text class="geo-label-2" x="58" y="80" text-anchor="start">(−√3/2, 1/2)</text>
             <text class="geo-label" x="158" y="166" text-anchor="end">O</text>
-          </svg>`, "<span class='expr' dir='ltr'>150° = 5π/6</span> נמצאת ברביע השני: <span class='expr' dir='ltr'>cos</span> שלילי, <span class='expr' dir='ltr'>sin</span> חיובי, והנקודה היא <span class='expr' dir='ltr'>(−√3/2, 1/2)</span>.", "מעגל היחידה עם זווית 150 מעלות בנקודה השלישית ברביע השני"))
+          </svg>`, "<span class='expr' dir='ltr'>150° = 5π/6</span> נמצאת ברביע השני: <span class='expr' dir='ltr'>cos</span> שלילי, <span class='expr' dir='ltr'>sin</span> חיובי, והנקודה היא <span class='expr' dir='ltr'>(−√3/2, 1/2)</span>.", "מעגל היחידה עם זווית 150 מעלות בנקודה שברביע השני"))
       ],
       examples: [
         _ex("מהו <span class='expr' dir='ltr'>sin 90°</span>?",

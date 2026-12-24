@@ -583,7 +583,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 1.5em 0; }
 .geo-right { fill: none; stroke: var(--err); stroke-width: 1.8; stroke-linejoin: round; }
 .geo-label { fill: var(--text); font-size: 13px; font-weight: 600; }
 .geo-label-lg { fill: var(--text); font-size: 16px; font-weight: 700; }
-.geo-label-muted { fill: var(--muted); font-size: 11px; font-weight: 500; }
+.geo-label-muted { fill: var(--muted); font-size: 12px; font-weight: 500; }
 .geo-label-brand { fill: var(--brand); font-size: 13px; font-weight: 700; }
 .geo-label-2 { fill: var(--brand-2); font-size: 13px; font-weight: 700; }
 .geo-label-warm { fill: var(--warn); font-size: 12px; font-weight: 700; }
